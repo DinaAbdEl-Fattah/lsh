@@ -24,19 +24,28 @@ int lsh_cd(char **args);
 int lsh_help(char **args);
 int lsh_exit(char **args);
 
+int lsh_pwd(char **args);
+int lsh_echo(char **args);
+int lsh_env(char **args);
 /*
   List of builtin commands, followed by their corresponding functions.
  */
 char *builtin_str[] = {
   "cd",
   "help",
-  "exit"
+  "exit",
+  "pwd",
+  "echo",
+  "env"
 };
 
 int (*builtin_func[]) (char **) = {
   &lsh_cd,
   &lsh_help,
-  &lsh_exit
+  &lsh_exit,
+  &lsh_pwd,
+  &lsh_echo,
+  &lsh_env
 };
 
 int lsh_num_builtins() {
@@ -93,6 +102,40 @@ int lsh_exit(char **args)
 {
   return 0;
 }
+
+/** pwd*/
+
+int lsh_pwd(char **args)
+{
+   char cwd[1024];
+   getcwd(cwd, sizeof(cwd));
+   printf("%s\n", cwd);
+   return 1;
+}
+/* echo*/
+int lsh_echo(char **args)
+{
+   int i = 1;
+   while (args[i] != NULL)
+   {
+      printf("%s " , args[i]);
+      i++;
+   }
+   printf("\n");
+   return 1;
+}
+/* env */
+extern char **environ;
+int lsh_env(char **args)
+{
+   for(int i=0 ; environ[i] != NULL; i++)
+   {
+      printf("%s\n", environ[i]);
+   }
+
+   return 1;
+}
+
 
 /**
   @brief Launch a program and wait for it to terminate.
